@@ -1,1 +1,1 @@
-Welcome to the opac wiki!
+- [Instalação e configuração](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o)
