@@ -1,6 +1,7 @@
 ## Pré-requisitos:
 
 - python 2.7
+- git version 1.9.1 (em ubuntu: ``sudo apt-get install git``)
 - servidor MongoDB (usuário e senha e porta podem ser definidos na configuração), com acesso para importar dump de dados inicial.
 - a app faz envio de emails utilizando credenciais de alguma conta de email (e de preferência exclusiva para o site) conhecida pelo administrador do site.
 
