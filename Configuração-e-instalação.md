@@ -2,12 +2,13 @@
 
 - python 2.7
 - git version 1.9.1 (em ubuntu: ``sudo apt-get install git``)
+- pip, Virtualenv and Virtualenvwrapper instalados e atualizados ([tutorial de instalação em Ubuntu](http://roundhere.net/journal/virtualenv-ubuntu-12-10/)).
 - servidor MongoDB (usuário e senha e porta podem ser definidos na configuração), com acesso para importar dump de dados inicial.
 - a app faz envio de emails utilizando credenciais de alguma conta de email (e de preferência exclusiva para o site) conhecida pelo administrador do site.
 
 ## Instalação:
 
-1. clonar o projeto: ``git clone git@github.com:scieloorg/opac.git``.
+1. clonar o projeto: ``git clone https://github.com/scieloorg/opac.git``.
 2. criar virtualenv: ``mkvirtualenv opac``.
 3. instalar dependências: ``cd opac`` e ``pip install -r requirements.txt``.
    - caso de não poder instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)
