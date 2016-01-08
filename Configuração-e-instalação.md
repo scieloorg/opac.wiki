@@ -10,24 +10,43 @@
 2. criar virtualenv: ``mkvirtualenv opac``.
 3. instalar dependências: ``cd opac`` e ``pip install -r requirements.txt``.
    - caso de não poder instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)
-4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado): ``cp instance/config.py.template instance/config.py`` 
-5. editar o arquivo con as configurações locais
-  1. defini se vai rodar em modo DEBUG.
+4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado): ``cp instance/config.py.template instance/config.py`` **Todas as credencias e configuração que não devem ficar públicas DEVEM ficar em este arquivo**.
+5. editar o arquivo com as configurações locais:
+  1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
   3. mudar a configuração de acesso ao MongoDB (``MONGODB_SETTINGS``)
-6. definir qual modo vai rodar:
+6. expecificar o arquivo de configuração dependendo do modo no qual vai rodar:
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
   - produção: ``export OPAC_CONFIG="config.production"``
 6. iniciar o servidor: ``python manager.py runserver``, ao acessar ao [http://localhost:5000](http://localhost:5000) deve aparecer um mensagem de erro indicando problemas de acesso ao banco de dados. Continue com a seção de configuração.
 
 ## Configuração:
 
-### Banco de dados MongoDB:
+### Banco de dados documental (MongoDB):
 
 O banco MongoDB armazena uma coleção de em particular (uma coleção se refere a um conjunto de periódicos), e esta coleção esta relaciona com periódicos, fascículos e artigos. A estrutura de cada um destes documentos é definida no projeto: [OPAC schema](https://github.com/scieloorg/opac_schema/).
 
 1. obter um dump do banco e conhecer o acrônimo da coleção que esta nesse dump.
-2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``
+2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``.
+3. importar o banco: ``mongorestore <caminho pro dump>``. Mais informação na [documentação oficial](https://docs.mongodb.org/manual/tutorial/backup-and-restore-tools/).
+
+### Banco de dados relacional (SQLite):
+Por definição utilizamos o banco de dados relacional para armazenar Usuário e dados de controle da app ou  configurações dinâmicas. 
+
+O nome do banco de dados esta definido na configuração: ``DATABASE_FILE``.
+O banco de dados será criado no caminho definido na configuração: ``DATABASE_PATH``.
+Por padrão o banco encontra-se em: ``/tmp/opac_admin.sqlite``.
+
+Para remover todos os dados do banco, pode ser utilizado o comando: ``python manager reset_dbsql``
+```
+    Remove todos os dados do banco de dados SQL.
+    Por padrão, se o banco SQL já existe, o banco não é modificado.
+    Utilize o parametro --force=True para forçar a remoção dos dados.
+
+    Uma vez removidos os dados, todas as tabelas serão criadas novamente.
+```
+
+Após remover os dados, você deve criar um usuário para administrar o site pela [interface web de administração](http://127.0.0.1:5000/admin/)
 
 ## Criar usuário via shell:
 1. acessar o diretório do projeto: ``cd <PATH>/opac``.
@@ -36,5 +55,5 @@ O banco MongoDB armazena uma coleção de em particular (uma coleção se refere
   1. inserir um nove de email válido.
   2. inserir a senha, (não tem "echo" da entrada de dados).
   3. confirmar o email (``y``), caso contrario será enviado um email de confirmação ao email indicado do usuário.
-4. Acessar al site ``http://localhost:5000/admin`` com  as credenciais do novo usuário.
+4. Acessar o site ``http://localhost:5000/admin`` com  as credenciais do novo usuário.
 5. Este novo usuário já pode criar novos usuário via interface web (``http://127.0.0.1:5000/admin/user/``).
