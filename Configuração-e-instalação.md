@@ -23,7 +23,7 @@
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
   - produção: ``export OPAC_CONFIG="config.production"``
 7. configurar banco de dados relacional (ver abaixo).
-8. configurar/importar banco de dados não relacional (ver abaixo).
+8. configurar/importar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
 10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, ao acessar ao [http://localhost:5000](http://localhost:5000) e para acessar no [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
