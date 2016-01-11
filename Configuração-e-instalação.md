@@ -1,6 +1,7 @@
 ## Pré-requisitos:
 
-- python 2.7
+- python 2.7 e pacote de desenvolvimento: python-dev (em ubuntu: ``sudo apt-get install python2.7-dev``)
+- pacotes de desenvolvimento para instalar lxml (em ubunutu: ``sudo apt-get install libxml2-dev libxslt1-dev zlib1g-dev``)
 - git version 1.9.1 (em ubuntu: ``sudo apt-get install git``)
 - pip, Virtualenv and Virtualenvwrapper instalados e atualizados ([tutorial de instalação em Ubuntu](http://roundhere.net/journal/virtualenv-ubuntu-12-10/)).
 - servidor MongoDB (usuário e senha e porta podem ser definidos na configuração), com acesso para importar dump de dados inicial.
