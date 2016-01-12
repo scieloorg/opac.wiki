@@ -1,2 +1,2 @@
 - [Instalação e configuração](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o)
-- [Executar tests unitários](https://github.com/scieloorg/opac/wiki/executar-testes)
+- [Executar tests de unidade](https://github.com/scieloorg/opac/wiki/executar-testes)
