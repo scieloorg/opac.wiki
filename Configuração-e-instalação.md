@@ -31,7 +31,7 @@
 
 ### Banco de dados documental (MongoDB):
 
-O banco MongoDB armazena uma coleção de em particular (uma coleção se refere a um conjunto de periódicos), e esta coleção esta relaciona com periódicos, fascículos e artigos. A estrutura de cada um destes documentos é definida no projeto: [OPAC schema](https://github.com/scieloorg/opac_schema/).
+O banco MongoDB armazena uma coleção em particular (uma coleção se refere a um conjunto de periódicos), e esta coleção esta relaciona com periódicos, fascículos e artigos. A estrutura de cada um destes documentos é definida no projeto: [OPAC schema](https://github.com/scieloorg/opac_schema/).
 
 1. obter um dump do banco e conhecer o acrônimo da coleção que esta nesse dump.
 2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``.
