@@ -19,7 +19,7 @@
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
   3. mudar a configuração de acesso ao MongoDB (``MONGODB_SETTINGS``)
-6. expecificar o arquivo de configuração dependendo do modo no qual vai rodar:
+6. especificar o arquivo de configuração dependendo do modo no qual vai rodar:
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
   - produção: ``export OPAC_CONFIG="config.production"``
 7. configurar banco de dados relacional (ver abaixo).
