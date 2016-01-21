@@ -1,6 +1,5 @@
 Visando ter clareza na descrição de uma tarefa, é desejável mantermos o mesmo padrão no momento de descrever um issue.
-Para isso podemos utilizar o seguinte padrão 
-
+Para isso podemos utilizar o seguinte template:
 
 ```
 #### Problema:
@@ -13,6 +12,12 @@ Lista de pontos a ser resolvidos. Por exemplo:
 
 #### Observações (opcional):
 Lista de dicas, anotações, ou qualquer informação a considerar: Por exemplo: 
-- Verficar que os templates custom continuem funcionado depois da atualização.
+- Verificar que os templates personalizados continuem funcionado depois da atualização.
+
+#### Dependências/Impedimentos:
+As vezes a tarefa requer que outra tarefa seja finalizada antes. 
+Para isso temos esta seção com as anotações que explicam este tipo de situações.
+Por exemplo: 
+- Para realizar esta tarefa, o issue #12 deve ser incorporado/resolvido previamente.
 
 ```
