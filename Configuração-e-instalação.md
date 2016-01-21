@@ -59,7 +59,7 @@ Após remover os dados, você deve criar um usuário para administrar o site pel
 1. acessar o diretório do projeto: ``cd <PATH>/opac``.
 2. ativar o virtualenv ``workon opac``.
 3. criar o primeiro usuário: ``python manager.py create_superuser``.
-  1. inserir um nove de email válido.
+  1. inserir um nome de email válido.
   2. inserir a senha, (não tem "echo" da entrada de dados).
   3. confirmar o email (``y``), caso contrario será enviado um email de confirmação ao email indicado do usuário.
 4. Acessar o site ``http://localhost:5000/admin`` com  as credenciais do novo usuário.
