@@ -5,7 +5,7 @@
 - git version 1.9.1 (em ubuntu: ``sudo apt-get install git``)
 - pip, Virtualenv and Virtualenvwrapper instalados e atualizados ([tutorial de instalação em Ubuntu](http://roundhere.net/journal/virtualenv-ubuntu-12-10/)).
 - servidor MongoDB (usuário e senha e porta podem ser definidos na configuração), com acesso para importar dump de dados inicial.
-- a app faz envio de emails utilizando credenciais de alguma conta de email (e de preferência exclusiva para o site) conhecida pelo administrador do site.
+- a app faz envio de emails utilizando credenciais de alguma conta de email (e de preferência exclusiva para o site) conhecida pelo administrador do site. Opcionalmente, quando for trabalhar no desenvolvimento, pode iniciar um [servidor SMTP de Debug](https://docs.python.org/2/library/smtpd.html?highlight=smtp%20debuggingserver#debuggingserver-objects) simplesmente executando no shell ``python -m smtpd -n -c DebuggingServer localhost:"1025"`` e ajustando o host, porta, etc no arquivo de configuração ``instance/config.py``
 
 ## Instalação:
 
