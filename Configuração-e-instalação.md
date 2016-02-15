@@ -1,4 +1,4 @@
-## Pré-requisitos:
+** Pré-requisitos:**
 
 - python 2.7 e pacote de desenvolvimento: python-dev (em ubuntu: ``sudo apt-get install python2.7-dev``)
 - pacotes de desenvolvimento para instalar lxml (em ubunutu: ``sudo apt-get install libxml2-dev libxslt1-dev zlib1g-dev``)
