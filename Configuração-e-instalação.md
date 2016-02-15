@@ -28,7 +28,7 @@
 7. configurar e importar banco de dados documental (ver abaixo).
 8. configurar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
-10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, e acessar em  [http://localhost:5000](http://localhost:5000) <br /> ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
+10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
 ## Configuração:
 
