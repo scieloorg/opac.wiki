@@ -25,7 +25,7 @@
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
   - produção: ``export OPAC_CONFIG="config.production"``<br />
    Dica: essa especificação pode ser adicionada no final do arquivo bin/activate do Virtual Environment.<br />
-7. configurar e importar banco de dados documental (ver abaixo).
+7. configurar e importar banco de dados documental ([/ver abaixo](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o#configura%C3%A7%C3%A3o)).
 8. configurar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
 10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000`` e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
