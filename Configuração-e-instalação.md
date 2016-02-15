@@ -16,7 +16,7 @@
    - caso de não consiga instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)   
 4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado):<br />
 ``cp instance/config.py.template instance/config.py``<br />
-**Todas as credencias e configuração que não devem ficar públicas DEVEM ficar em este arquivo**.<br />
+**Todas as credencias e configuração que não podem ficar públicas DEVERÃO ficar neste arquivo**.<br />
 5. editar o arquivo com as configurações locais:
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
