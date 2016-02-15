@@ -12,7 +12,7 @@
 1. clonar o projeto: ``git clone https://github.com/scieloorg/opac.git``.
 2. criar virtualenv: ``mkvirtualenv opac``.
 3. instalar dependências: ``cd opac`` e ``pip install -r requirements.txt``.
-   - caso de não poder instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)   
+   - caso de não consiga instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)   
 4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado): ``cp instance/config.py.template instance/config.py`` **Todas as credencias e configuração que não devem ficar públicas DEVEM ficar em este arquivo**.
 5. editar o arquivo com as configurações locais:
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
