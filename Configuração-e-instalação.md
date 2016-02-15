@@ -21,14 +21,14 @@
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
   3. mudar a configuração de acesso ao MongoDB (``MONGODB_SETTINGS``)
-6. especificar o arquivo de configuração dependendo do modo no qual vai rodar:
+6. especificar no ambiente o arquivo de configuração de acordo com o modo no qual vai executar a aplicação:
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
   - produção: ``export OPAC_CONFIG="config.production"``<br />
-   Dica: essa especificação pode ser adicionada no final do arquivo bin/activate do Virtual Env.<br />
+   Dica: essa especificação pode ser adicionada no final do arquivo bin/activate do Virtual Environment.<br />
 7. configurar e importar banco de dados documental (ver abaixo).
 8. configurar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
-10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, ao acessar ao [http://localhost:5000](http://localhost:5000) e para acessar no [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
+10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, e acessar em  [http://localhost:5000](http://localhost:5000) <br /> ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
 ## Configuração:
 
