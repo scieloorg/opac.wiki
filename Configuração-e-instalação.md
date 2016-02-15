@@ -1,6 +1,7 @@
 ## Pré-requisitos:
 
-- python 2.7 e pacote de desenvolvimento: python-dev (em ubuntu: ``sudo apt-get install python2.7-dev``)
+- python 2.7 e pacote de desenvolvimento: python-dev 
+    (em ubuntu: ``sudo apt-get install python2.7-dev``)
 - pacotes de desenvolvimento para instalar lxml (em ubunutu: ``sudo apt-get install libxml2-dev libxslt1-dev zlib1g-dev``)
 - git version 1.9.1 (em ubuntu: ``sudo apt-get install git``)
 - pip, Virtualenv and Virtualenvwrapper instalados e atualizados ([tutorial de instalação em Ubuntu](http://roundhere.net/journal/virtualenv-ubuntu-12-10/)).
@@ -13,18 +14,19 @@
 2. criar virtualenv: ``mkvirtualenv opac``.
 3. instalar dependências: ``cd opac`` e ``pip install -r requirements.txt``.
    - caso de não consiga instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)   
-4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado):
-``cp instance/config.py.template instance/config.py``
-**Todas as credencias e configuração que não devem ficar públicas DEVEM ficar em este arquivo**.
+4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado):<br />
+``cp instance/config.py.template instance/config.py``<br />
+**Todas as credencias e configuração que não devem ficar públicas DEVEM ficar em este arquivo**.<br />
 5. editar o arquivo com as configurações locais:
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
   3. mudar a configuração de acesso ao MongoDB (``MONGODB_SETTINGS``)
 6. especificar o arquivo de configuração dependendo do modo no qual vai rodar:
   - desenvolvimento: ``export OPAC_CONFIG="config.development"``
-  - produção: ``export OPAC_CONFIG="config.production"``
-7. configurar banco de dados relacional (ver abaixo).
-8. configurar/importar banco de dados documental (ver abaixo).
+  - produção: ``export OPAC_CONFIG="config.production"``<br />
+   Dica: essa especificação pode ser adicionada no final do arquivo bin/activate do Virtual Env.<br />
+7. configurar e importar banco de dados documental (ver abaixo).
+8. configurar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
 10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, ao acessar ao [http://localhost:5000](http://localhost:5000) e para acessar no [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
@@ -36,10 +38,11 @@ O banco MongoDB armazena uma coleção em particular (uma coleção se refere a 
 
 1. obter um dump do banco e conhecer o acrônimo da coleção que esta nesse dump.
 2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``.
-3. importar o banco: ``mongorestore <caminho pro dump>``. Mais informação na [documentação oficial](https://docs.mongodb.org/manual/tutorial/backup-and-restore-tools/).
+3. importar o banco: ``mongorestore --db <nome do banco> <caminho pro dump>``. <br />
+Mais informação na [documentação oficial](https://docs.mongodb.org/manual/tutorial/backup-and-restore-tools/).
 
 ### Banco de dados relacional (SQLite):
-Por definição utilizamos o banco de dados relacional para armazenar Usuário e dados de controle da app ou  configurações dinâmicas. 
+Por definição utilizamos o banco de dados relacional para armazenar 'Usuário' e dados de controle da app ou  configurações dinâmicas. 
 
 O nome do banco de dados esta definido na configuração: ``DATABASE_FILE``.
 O banco de dados será criado no caminho definido na configuração: ``DATABASE_PATH``.
