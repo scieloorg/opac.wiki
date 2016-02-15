@@ -28,7 +28,7 @@
 7. configurar e importar banco de dados documental (ver abaixo).
 8. configurar banco de dados documental (ver abaixo).
 9. criar super usuário para acessar o admin (ver abaixo).
-10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000``, e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
+10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000`` e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
 ## Configuração:
 
@@ -38,7 +38,7 @@ O banco MongoDB armazena uma coleção em particular (uma coleção se refere a 
 
 1. obter um dump do banco e conhecer o acrônimo da coleção que esta nesse dump.
 2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``.
-3. importar o banco: ``mongorestore --db <nome do banco> <caminho pro dump>``. <br />
+3. importar o banco: ``mongorestore --db <nome do banco> <caminho pro dump>`` <br />
 Mais informação na [documentação oficial](https://docs.mongodb.org/manual/tutorial/backup-and-restore-tools/).
 
 ### Banco de dados relacional (SQLite):
