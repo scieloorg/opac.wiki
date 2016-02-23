@@ -1,6 +1,6 @@
 ## Setup:
 
-- [Instalação e configuração](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o)
+- [Instalação e configuração ambiente de desenvolvimento](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o)
 
 ## Tests:
 
