@@ -65,7 +65,6 @@ Nos proximos pasos para ativar ou desativar o ambiente, utilize:
 - ativamos o virtualenv: ``workon opac_env`` caso não esteja ativado
 - instalamos dependência: Opac Schema: ``pip install -e git+https://git@github.com/scieloorg/opac_schema#egg=opac_schema``
 - instalamos as dependências:  ``pip install -r requirements.txt``
-- instalamos wsgi: ``pip install uwsgi``
 - instalamos gunicorn: ``pip install gunicorn``
 
 
