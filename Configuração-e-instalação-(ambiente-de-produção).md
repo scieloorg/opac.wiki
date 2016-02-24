@@ -134,4 +134,6 @@ server {
 - acrescentamos o usuario nginx ao grupo do usuario developer, para ter acesso ao projeto e poder criar o socket: ``sudo usermod -a -G user nginx``
 - acrescentamos permissão para execução na home do developer: ``chmod 710 /home/developer``
 - verificamos a configuração do nginx: ``sudo nginx -t``, se houver erros devem ser solucionados.
+- iniciamos o serviço: ``sudo systemctl start nginx``
+- habilitamos o serviço: ``sudo systemctl enable nginx``
 
