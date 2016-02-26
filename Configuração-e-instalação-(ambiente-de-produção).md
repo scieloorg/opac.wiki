@@ -63,7 +63,6 @@ Nos proximos pasos para ativar ou desativar o ambiente, utilize:
 
 - acessamos diretorio do repositorio do projeto: ``cd ~/opac_site/opac/`` (dentro deve existir o arquivo: ``requirements.txt``)
 - ativamos o virtualenv: ``workon opac_env`` caso não esteja ativado
-- instalamos dependência: Opac Schema: ``pip install -e git+https://git@github.com/scieloorg/opac_schema#egg=opac_schema``
 - instalamos as dependências:  ``pip install -r requirements.txt``
 - instalamos as dependências:  ``pip install -r requirements.production.txt``
 
