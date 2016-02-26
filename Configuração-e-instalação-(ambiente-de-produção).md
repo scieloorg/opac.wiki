@@ -1,4 +1,4 @@
-# Instalação de Ambiente de Produção en servidor CentOS:
+# Instalação de Ambiente de Produção em servidor CentOS:
 
 ## Pre requisitos:
 
