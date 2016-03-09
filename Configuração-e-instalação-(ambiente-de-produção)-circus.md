@@ -1,0 +1,200 @@
+# Instalação de Ambiente de Produção no servidor CentOS:
+
+## Pre-requisitos:
+
+- S.O. CentOS versão 7 (x64)
+
+## Habilitar EPEL e instalação de componentes básicos:
+
+No terminal como root, digitar:
+
+```
+yum install epel-release
+```
+
+para ativar EPEL (Extra Packages for Enterprise Linux).
+
+## Instalação dos componentes: nginx, pip, gcc, etc..
+
+```
+yum install python-pip python-devel gcc gcc-c++ nginx git libxslt-devel libxml2-devel
+```
+
+## Instalação de: virtualenv e virtualenvwrapper no home do root
+
+- pip install virtualenv virtualenvwrapper
+- criar um diretorio: ``mkdir ~/.virtualenvs``
+- adicionar estas linhas no final do ~/.bashrc
+```
+export WORKON_HOME=~/.virtualenvs
+. /usr/bin/virtualenvwrapper.sh
+```
+- recarregar arquivo: source ~/.bashrc
+- criar e destruir um virtualenv: ``mkvirtualenv test``, ``deactivate`` e ``rmvirtualenv test``
+
+
+## Instalação do mongodb
+
+Ter acesso a uma instância de mongo, caso não tenha ver documentação oficial para instalação: 
+    https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/
+
+## Criar as pastas definidas no modelo de implantação de apps
+
+- ``mkdir -p /etc/circus/apps/``
+- ``mkdir -p /etc/init/``
+- ``mkdir -p /etc/circusapps/``
+
+##  Instalar o python no contexto do usuário root a fim de evitar conflitos com as dependências do Python do sistema
+
+- ``mkdir  /root/local``
+
+## Definir as variáveis de ambiente de execução local do Python, adicionar no ~/.bashrc
+``` 
+export PYTHONUSERBASE=/root/local
+export PATH=$PATH:/root/local/bin
+```
+
+## Instalar localmente o gerenciador de processos
+    
+``pip install --user circus circus-web chaussette``
+
+## Arquivo de configuração do circus:
+
+Criar o arquivo de configuração do Circus em /etc/circus/circusd.ini: ``vi /etc/circus/circusd.ini``
+Conteúdo:
+```
+[circus]
+include_dir = apps
+logoutput = /var/log/circusd.log
+loglevel = debug
+statsd = True
+httpd = True
+httpd_host = 0.0.0.0
+httpd_port = 11000
+
+[env]
+STDERR_CLASS = TimedRotatingFileStream
+STDERR_TIME_FORMAT = %Y-%m-%d %H:%M:%S
+STDERR_UTC = True
+STDERR_ROTATE_WHEN = D
+STDERR_ROTATE_INTERVAL = 1
+SOCK_DIR = /var/run
+LOG_DIR = /var/log
+```
+
+## Adicionar o circus como serviço no SO: 
+
+Criar o arquivo: ``vi /etc/systemd/system/circus.service``
+Conteúdo:
+```
+[Unit]
+Description=Circus process manager
+After=syslog.target network.target nss-lookup.target
+
+[Service]
+Type=simple
+ExecReload=/root/local/bin/circusctl reload
+ExecStart=/root/local/bin/circusd /etc/circus/circusd.ini
+Restart=always
+RestartSec=5
+Environment="PYTHONPATH=/usr/lib64/python27.zip:/usr/lib64/python2.7:/usr/lib64/python2.7/plat-linux2:/usr/lib64/python2.7/lib-tk:/usr/lib64/python2.7/lib-old:/usr/lib64/python2.7/lib-dynload:/root/local/lib/python2.7/site-packages:/usr/lib64/python2.7/site-packages:/usr/lib/python2.7/site-packages"
+
+[Install]
+WantedBy=default.target
+```
+
+## Iniciar o serviço (systemd):
+    
+ systemctl --system daemon-reload
+ 
+ systemctl start circus
+ 
+ ## Importante
+ 
+ Se tudo ocorreu como deveria, à partir deste momento é possível acessar http://host_do_servidor:11000 para acessar a interface de administração remota de processos, caso não consiga visualizar limpe as regras de firewall utilizando o comando: iptables -F
+ 
+
+
+## Gerenciamento de processos
+
+Criar arquivo de configuração para o processo: ``vi /etc/circus/apps/opac.ini``
+
+Adicionar o conteúdo: 
+```
+[watcher:opac]
+name = opac
+cmd = chaussette
+args = --fd $(circus.sockets.opacwebapp) --backend gevent manager.app
+use_sockets = True
+numprocesses = 1
+virtualenv = /var/www/.virtualenvs/opac/
+copy_env = True
+uid = apache
+gid = apache
+
+stderr_stream.class = $(circus.env.STDERR_CLASS)
+stderr_stream.filename = $(circus.env.LOG_DIR)/wayta.log
+stderr_stream.time_format = $(circus.env.STDERR_TIME_FORMAT)
+stderr_stream.utc = $(circus.env.STDERR_UTC)
+stderr_stream.rotate_when = $(circus.env.STDERR_ROTATE_WHEN)
+stderr_stream.rotate_interval = $(circus.env.STDERR_ROTATE_INTERVAL)
+
+[socket:opacwebapp]
+path = $(circus.env.SOCK_DIR)/opac.sock
+family = AF_UNIX
+umask = 000
+```
+
+
+## Criamos o virtualenv para o projeto
+
+- executamos: ``mkvirtualenv opac``
+
+Nos próximos pasos para ativar ou desativar o ambiente, utilize:
+
+- para ativar o ambiente: ``workon opac``
+- para desativar o ambiente: ``deactivate``
+
+
+## Configuração do Nginx
+
+- editamos o arquivo de configuração: ``sudo vi /etc/nginx/nginx.conf``
+- definimos um novo block ``server {}``
+- conteúdo do server:
+
+```
+server {
+    listen 80;
+    server_name SERVER_DOMAIN_OR_IP;
+
+        location / {
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_pass http://unix:/home/developer/opac_site/opac/opac.sock;
+        }
+}
+```
+
+```
+upstream scielomanager {
+    server unix:/var/run/scielomanager.sock fail_timeout=20;
+}
+
+server {
+    listen 80;
+    server_name "homolog.manager.scielo.org";
+    access_log /var/www/apache/homolog-manager-scielo-org-access.log;
+    error_log  /var/www/apache/homolog-manager-scielo-org-error.log;
+    location ^~ /static/ {
+        root /var/www/manager_scielo_org/scielomanager/scielomanager;
+        }
+
+    location / {
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_pass http://scielomanager;
+    }
+}
+```
