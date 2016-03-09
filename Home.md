@@ -2,6 +2,7 @@
 
 - [Instalação e configuração ambiente de desenvolvimento](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o)
 - [Instalação e configuração ambiente de produção](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o-%28ambiente-de-produ%C3%A7%C3%A3o%29)
+- [Instalação e configuração ambiente de produção circus](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o-%28ambiente-de-produ%C3%A7%C3%A3o%29-circus)
 
 ## Tests:
 
