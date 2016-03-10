@@ -131,8 +131,8 @@ use_sockets = True
 numprocesses = 3
 virtualenv = /var/www/.virtualenvs/opac/
 copy_env = True
-uid = apache
-gid = apache
+uid = ngnix
+gid = ngnix
 
 stderr_stream.class = $(circus.env.STDERR_CLASS)
 stderr_stream.filename = $(circus.env.LOG_DIR)/wayta.log
@@ -160,46 +160,30 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 ## Configuração do Nginx
 
-- editamos o arquivo de configuração: ``sudo vi /etc/nginx/nginx.conf``
-- definimos um novo block ``server {}``
-- conteúdo do server:
-
+- editamos o arquivo de configuração: ``vi /etc/nginx/conf.d/opac.conf``
+- conteúdo do arquivo:
 ```
+upstream opac {
+    server unix:/var/run/opac.sock fail_timeout=20;
+}
+
 server {
     listen 80;
-    server_name SERVER_DOMAIN_OR_IP;
+    server_name homolog.opac.scielo.org;    
+    access_log /var/log/opac/access.log;
+    error_log  /var/log/opac/error.log;
+    
+    location ^~ /static/ {
+        root /var/www/opac/app;
+    }
 
-        location / {
+    location / {
             proxy_set_header Host $http_host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_pass http://unix:/home/developer/opac_site/opac/opac.sock;
+            proxy_pass http://opac;
         }
 }
 ```
 
-
-
-
-```
-upstream scielomanager {
-    server unix:/var/run/scielomanager.sock fail_timeout=20;
-}
-
-server {
-    listen 80;
-    server_name "homolog.manager.scielo.org";
-    access_log /var/www/apache/homolog-manager-scielo-org-access.log;
-    error_log  /var/www/apache/homolog-manager-scielo-org-error.log;
-    location ^~ /static/ {
-        root /var/www/manager_scielo_org/scielomanager/scielomanager;
-        }
-
-    location / {
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header Host $http_host;
-        proxy_pass http://scielomanager;
-    }
-}
-```
