@@ -160,8 +160,9 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 ``workon opac``
 
-curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt
-pip install -r /tmp/opac_requirements.txt
+``curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt``
+
+``pip install -r /tmp/opac_requirements.txt``
 
 As etapas executadas foram: 
 - 1) O carregamento do contexto do ambiente virtual da aplicação; 
