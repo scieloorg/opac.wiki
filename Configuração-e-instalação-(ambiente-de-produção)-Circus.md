@@ -1,4 +1,4 @@
-# Instalação de Ambiente de Produção no servidor CentOS:
+# Instalação de Ambiente de Produção no servidor CentOS com Circus:
 
 ## Pre-requisitos:
 
