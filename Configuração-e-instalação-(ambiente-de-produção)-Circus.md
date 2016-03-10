@@ -54,6 +54,8 @@ export PYTHONUSERBASE=/root/local
 export PATH=$PATH:/root/local/bin
 ```
 
+Importante: essa configuração altera o python no bash, portanto utilizar qualquer aplicação python estará sendo utilizado a aplicação python instalada no ``/root/loca/bin``. Essa comportamento é válido mesmo com um ambiente python isolado (enviroment), Ex.: suponhamos que esteja com um enviroment ativado e realize a instalação do chaussette e também esteja instalado o chaussette no python ``/root/local/bin`` ao executar o comando ``chausssette`` o binário que estará sendo executado seráo chaussette do python ``/root/local/bin``.
+
 ## Instalar localmente o gerenciador de processos
     
 ``pip install --user circus circus-web chaussette``
