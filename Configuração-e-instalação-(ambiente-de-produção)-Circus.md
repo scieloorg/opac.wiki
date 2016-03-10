@@ -111,7 +111,7 @@ WantedBy=default.target
  
  systemctl start circus
  
- ## Importante
+Importante:
  
  Se tudo ocorreu como deveria, à partir deste momento é possível acessar http://host_do_servidor:11000 para acessar a interface de administração remota de processos, caso não consiga visualizar limpe as regras de firewall utilizando o comando: iptables -F
  
@@ -156,7 +156,7 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 - para ativar o ambiente: ``workon opac``
 - para desativar o ambiente: ``deactivate``
 
-Instalação das aplicações
+## Instalação das aplicações
 
 ``workon opac``
 curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt
