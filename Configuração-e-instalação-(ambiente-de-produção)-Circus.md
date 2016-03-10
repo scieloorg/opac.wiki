@@ -159,6 +159,7 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 ## Instalação da aplicação
 
 ``workon opac``
+
 curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt
 pip install -r /tmp/opac_requirements.txt
 
