@@ -156,16 +156,16 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 - para ativar o ambiente: ``workon opac``
 - para desativar o ambiente: ``deactivate``
 
-## Instalação das aplicações
+## Instalação da aplicação
 
 ``workon opac``
 curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt
 pip install -r /tmp/opac_requirements.txt
 
 As etapas executadas foram: 
-1) O carregamento do contexto do ambiente virtual da aplicação; 
-2) Obtenção do manifesto de instalação da aplicação (declaração concreta); 
-3) Instalação dos pacotes.
+- 1) O carregamento do contexto do ambiente virtual da aplicação; 
+- 2) Obtenção do manifesto de instalação da aplicação (declaração concreta); 
+- 3) Instalação dos pacotes.
 
 No caso de a aplicação possuir arquivos de configuração, estes deverão ser depositados no diretório /etc/scieloapps/nome_da_app.ini.
 
