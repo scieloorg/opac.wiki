@@ -109,7 +109,7 @@ WantedBy=default.target
  
  systemctl start circus
  
-## Importante
+ ## Importante
  
  Se tudo ocorreu como deveria, à partir deste momento é possível acessar http://host_do_servidor:11000 para acessar a interface de administração remota de processos, caso não consiga visualizar limpe as regras de firewall utilizando o comando: iptables -F
  
@@ -126,7 +126,7 @@ name = opac
 cmd = chaussette
 args = --fd $(circus.sockets.opacwebapp) --backend gevent manager.app
 use_sockets = True
-numprocesses = 1
+numprocesses = 3
 virtualenv = /var/www/.virtualenvs/opac/
 copy_env = True
 uid = apache
@@ -176,6 +176,9 @@ server {
         }
 }
 ```
+
+
+
 
 ```
 upstream scielomanager {
