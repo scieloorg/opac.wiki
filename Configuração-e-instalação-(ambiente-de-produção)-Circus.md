@@ -23,10 +23,10 @@ yum install python-pip python-devel gcc gcc-c++ nginx git libxslt-devel libxml2-
 ## Instalação de: virtualenv e virtualenvwrapper no home do root
 
 - pip install virtualenv virtualenvwrapper
-- criar um diretorio: ``mkdir ~/.virtualenvs``
+- criar um diretorio: ``mkdir -p /var/www/.virtualenvs``
 - adicionar estas linhas no final do ~/.bashrc
 ```
-export WORKON_HOME=~/.virtualenvs
+export WORKON_HOME=/var/www/.virtualenvs
 . /usr/bin/virtualenvwrapper.sh
 ```
 - recarregar arquivo: source ~/.bashrc
