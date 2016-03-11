@@ -42,7 +42,7 @@ Ter acesso a uma instância de mongo, caso não tenha ver documentação oficial
 
 - ``mkdir -p /etc/circus/apps/``
 - ``mkdir -p /etc/init/``
-- ``mkdir -p /etc/circusapps/``
+- ``mkdir -p /etc/scieloapps/``
 
 ##  Instalar o python no contexto do usuário root a fim de evitar conflitos com as dependências do Python do sistema
 
