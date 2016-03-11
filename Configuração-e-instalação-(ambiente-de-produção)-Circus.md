@@ -164,6 +164,22 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 ``pip install -r /tmp/opac_requirements.txt``
 
+### Configuração da aplicação:
+
+``curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/instance/config.py.template -o /etc/scieloapp/opac_config.py``
+
+Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções: 
+ - conf envio de emial
+ - mode debug=False
+ - conf do mongo (db name = homolog_prod_opac)
+ - conf do sqlite (caminho para o arquivo)
+ - SECRET_KEY 
+
+Link simbolico: ``ln -s /var/www/.virtualenvs/opac/src/opac/instance/config.py /etc/scieloapps/opac_config.py``
+
+Testar
+ - cd /var/www/.virtualenvs/opac/src/opac
+ - chaussette manager:main
 As etapas executadas foram: 
 - 1) O carregamento do contexto do ambiente virtual da aplicação; 
 - 2) Obtenção do manifesto de instalação da aplicação (declaração concreta); 
