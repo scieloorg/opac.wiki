@@ -145,6 +145,9 @@ stderr_stream.rotate_interval = $(circus.env.STDERR_ROTATE_INTERVAL)
 path = $(circus.env.SOCK_DIR)/opac.sock
 family = AF_UNIX
 umask = 000
+
+[env:opacwebapp]
+OPAC_CONFIG = config.production
 ```
 
 ## Criamos o virtualenv para o projeto
