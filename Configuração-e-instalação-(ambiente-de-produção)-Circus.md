@@ -3,6 +3,7 @@
 ## Pre-requisitos:
 
 - S.O. CentOS versão 7 (x64)
+- Circus instalado e configurado no python da maquina, como indicado no [Modelo de Implantação para Apps SciELO](http://wiki.scielo.org/index.php/Modelo_de_implanta%C3%A7%C3%A3o_de_aplica%C3%A7%C3%B5es_SciELO)
 
 ## Habilitar EPEL e instalação de componentes básicos:
 
@@ -20,7 +21,7 @@ para ativar EPEL (Extra Packages for Enterprise Linux).
 yum install python-pip python-devel gcc gcc-c++ nginx git libxslt-devel libxml2-devel
 ```
 
-## Instalação de: virtualenv e virtualenvwrapper no home do root
+## Instalação de: virtualenv e virtualenvwrapper:
 
 - pip install virtualenv virtualenvwrapper
 - criar um diretorio: ``mkdir -p /var/www/.virtualenvs``
@@ -35,35 +36,28 @@ export WORKON_HOME=/var/www/.virtualenvs
 
 ## Instalação do mongodb
 
-Ter acesso a uma instância de mongo, caso não tenha ver documentação oficial para instalação: 
-    https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/
+Ter acesso a uma instância de mongo, caso não tenha consulte [documentação oficial para instalação](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/)
 
-## Criar as pastas definidas no modelo de implantação de apps
+**IMPORTANTE**: a instalação do MongoDB pode ser em outro host, nesse caso tenha por perto as credenciais para configurar a conexão ao banco. 
+
+
+## Criar as pastas definidas no modelo de implantação de apps:
+
+**Obs:** caso o servidor já tiver configurado circus para outras apps, as seguintes instruções não serão necessárias, de qualquer forma é bom verificar.
+
+Executar: 
 
 - ``mkdir -p /etc/circus/apps/``
-- ``mkdir -p /etc/init/``
 - ``mkdir -p /etc/scieloapps/``
 
-##  Instalar o python no contexto do usuário root a fim de evitar conflitos com as dependências do Python do sistema
-
-- ``mkdir  /root/local``
-
-## Definir as variáveis de ambiente de execução local do Python, adicionar no ~/.bashrc
-``` 
-export PYTHONUSERBASE=/root/local
-export PATH=$PATH:/root/local/bin
-```
-
-Importante: essa configuração altera o python no bash, portanto ao utilizar qualquer aplicação python estará sendo utilizado a aplicação python instalada no ``/root/loca/bin``. Essa comportamento é válido mesmo com um ambiente python isolado (enviroment), Ex.: suponhamos que esteja com um enviroment ativado e realize a instalação do chaussette e também esteja instalado o chaussette no python ``/root/local/bin`` ao executar o comando ``chausssette`` o binário que estará sendo executado será o chaussette do python ``/root/local/bin``.
-
-## Instalar localmente o gerenciador de processos
-    
-``pip install --user circus circus-web chaussette``
+Na descrição do [Modelo de Implantação para Apps SciELO](http://wiki.scielo.org/index.php/Modelo_de_implanta%C3%A7%C3%A3o_de_aplica%C3%A7%C3%B5es_SciELO), indica que deve ser criada uma pasta ``/etc/init``, entretanto **nunca** é utilizada.
 
 ## Arquivo de configuração do circus:
 
-Criar o arquivo de configuração do Circus em /etc/circus/circusd.ini: ``vi /etc/circus/circusd.ini``
-Conteúdo:
+**Obs:** caso o servidor já tiver configurado circus para outras apps, as seguintes instruções não serão necessárias, de qualquer forma é bom verificar.
+
+- Criar o arquivo de configuração do Circus: ``vi /etc/circus/circusd.ini``
+- Conteúdo:
 ```
 [circus]
 include_dir = apps
@@ -86,8 +80,10 @@ LOG_DIR = /var/log
 
 ## Adicionar o circus como serviço no SO: 
 
-Criar o arquivo: ``vi /etc/systemd/system/circus.service``
-Conteúdo:
+**Obs:** caso o servidor já tiver configurado circus para outras apps, as seguintes instruções não serão necessárias, de qualquer forma é bom verificar.
+
+- Criar o arquivo: ``vi /etc/systemd/system/circus.service``
+- Conteúdo:
 ```
 [Unit]
 Description=Circus process manager
@@ -106,16 +102,15 @@ WantedBy=default.target
 ```
 
 ## Iniciar o serviço (systemd):
-    
- systemctl --system daemon-reload
- 
- systemctl start circus
- 
-Importante:
- 
- Se tudo ocorreu como deveria, à partir deste momento é possível acessar http://host_do_servidor:11000 para acessar a interface de administração remota de processos, caso não consiga visualizar limpe as regras de firewall utilizando o comando: iptables -F
- 
 
+**Obs:** caso o servidor já tiver configurado circus para outras apps, as seguintes instruções não serão necessárias, de qualquer forma é bom verificar.
+
+- ``systemctl --system daemon-reload``
+- ``systemctl start circus``
+
+#### Importante:
+
+Se tudo ocorreu como deveria, à partir deste momento é possível acessar http://host_do_servidor:11000 para acessar a interface de administração remota de processos, caso não consiga visualizar/acessar, considere listar/limpar as regras de firewall.
 
 ## Gerenciamento de processos
 
@@ -167,34 +162,33 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 ### Configuração da aplicação:
 
-#### Criando arquivo de configuração:
+#### Criando arquivo:
 - criar o diretorio: ``mkdir -p /var/www/.virtualenvs/opac/var/app-instance``
 - copiar arquivo de configuração a partir do template: ``cp /var/www/.virtualenvs/opac/src/opac/instance/config.py.template /etc/scieloapps/opac_config.py``
 - editar as configurações (ver abaixo)
-- criar link simbólico: ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py
+- criar link simbólico: ``ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py``
+- Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquivos: ``chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/``
 
-#### Editando arquivo de configuração:
+#### Editando arquivo:
+
 Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções: 
+
 - setar o modo debug em falso: ``DEBUG=False``
 - Ajustar as credenciais de envio de email.
 - Ajustar as credenciais da conexão com mongodb e nome do banco (Ex.: db name = homolog_prod_opac)
 - Ajustar o caminho para criar o banco de dados SQLite (Ex.: /var/www/.virtualenvs/opac/src/opac/data)
 - Gerar um novo valor para SECRET_KEY, seguindo este script: https://gist.github.com/jfunez/873c78890d55354739c8
-- Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquvos: ``chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/``
 
-#### Testando a configuração:
+
+#### Testando:
 
 - ativamos o ambiente: ``workon opac``
-- executamos o chaussette: ``chaussette manager:main``
-
-As etapas executadas foram: 
-1. O carregamento do contexto do ambiente virtual da aplicação; 
-2. Obtenção do manifesto de instalação da aplicação (declaração concreta); 
-3. Instalação dos pacotes.
+- executamos o chaussette: ``chaussette manager:main --port 8000 --host 0.0.0.0``
+- acessar ao IP/host do servidor na porta indicada acima: ``http://192.168.x.y:8000/``
 
 ## Configuração do Nginx
 
-- editamos o arquivo de configuração: ``vi /etc/nginx/conf.d/opac.conf``
+- criamos o arquivo de configuração: ``vi /etc/nginx/conf.d/opac.conf``
 - conteúdo do arquivo:
 ```
 upstream opac {
@@ -221,3 +215,6 @@ server {
 }
 ```
 
+#### IMPORTANTE:
+
+Caso não consiga acessar ao site, verifique as permissões no arquivo do socket: ``/var/run/opac.sock`` aonde o usuário: ``nginx``.
