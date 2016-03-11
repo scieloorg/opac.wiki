@@ -135,7 +135,7 @@ uid = ngnix
 gid = ngnix
 
 stderr_stream.class = $(circus.env.STDERR_CLASS)
-stderr_stream.filename = $(circus.env.LOG_DIR)/wayta.log
+stderr_stream.filename = $(circus.env.LOG_DIR)/opac.log
 stderr_stream.time_format = $(circus.env.STDERR_TIME_FORMAT)
 stderr_stream.utc = $(circus.env.STDERR_UTC)
 stderr_stream.rotate_when = $(circus.env.STDERR_ROTATE_WHEN)
