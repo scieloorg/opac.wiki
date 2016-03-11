@@ -161,34 +161,36 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 ## Instalação da aplicação
 
-``workon opac``
-
-``curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt``
-
-``pip install -r /tmp/opac_requirements.txt``
+- ativar o virtualenv: ``workon opac``
+- baixar o arquivo de requirements: ``curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/requirements.txt -o /tmp/opac_requirements.txt``
+- instalar os requirements: ``pip install -r /tmp/opac_requirements.txt``
 
 ### Configuração da aplicação:
 
-``curl -fsSL https://raw.githubusercontent.com/scieloorg/opac/master/instance/config.py.template -o /etc/scieloapp/opac_config.py``
+#### Criando arquivo de configuração:
+- criar o diretorio: ``mkdir -p /var/www/.virtualenvs/opac/var/app-instance``
+- copiar arquivo de configuração a partir do template: ``cp /var/www/.virtualenvs/opac/src/opac/instance/config.py.template /etc/scieloapps/opac_config.py``
+- editar as configurações (ver abaixo)
+- criar link simbólico: ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py
 
+#### Editando arquivo de configuração:
 Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções: 
- - conf envio de emial
- - mode debug=False
- - conf do mongo (db name = homolog_prod_opac)
- - conf do sqlite (caminho para o arquivo)
- - SECRET_KEY 
+- setar o modo debug em falso: ``DEBUG=False``
+- Ajustar as credenciais de envio de email.
+- Ajustar as credenciais da conexão com mongodb e nome do banco (Ex.: db name = homolog_prod_opac)
+- Ajustar o caminho para criar o banco de dados SQLite (Ex.: /var/www/.virtualenvs/opac/src/opac/data)
+- Gerar um novo valor para SECRET_KEY, seguindo este script: https://gist.github.com/jfunez/873c78890d55354739c8
+- Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquvos: ``chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/``
 
-Link simbolico: ``ln -s /var/www/.virtualenvs/opac/src/opac/instance/config.py /etc/scieloapps/opac_config.py``
+#### Testando a configuração:
 
-Testar
- - cd /var/www/.virtualenvs/opac/src/opac
- - chaussette manager:main
+- ativamos o ambiente: ``workon opac``
+- executamos o chaussette: ``chaussette manager:main``
+
 As etapas executadas foram: 
-- 1) O carregamento do contexto do ambiente virtual da aplicação; 
-- 2) Obtenção do manifesto de instalação da aplicação (declaração concreta); 
-- 3) Instalação dos pacotes.
-
-No caso de a aplicação possuir arquivos de configuração, estes deverão ser depositados no diretório /etc/scieloapps/nome_da_app.ini.
+1. O carregamento do contexto do ambiente virtual da aplicação; 
+2. Obtenção do manifesto de instalação da aplicação (declaração concreta); 
+3. Instalação dos pacotes.
 
 ## Configuração do Nginx
 
