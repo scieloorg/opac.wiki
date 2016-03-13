@@ -31,7 +31,7 @@ export WORKON_HOME=/var/www/.virtualenvs
 . /usr/bin/virtualenvwrapper.sh
 ```
 - recarregar arquivo: ``source ~/.bashrc``
-- criar e destruir um virtualenv: ``mkvirtualenv test``, ``deactivate`` e ``rmvirtualenv test``
+- criar e destruir um virtualenv: ``mkvirtualenv test`` && ``deactivate`` && ``rmvirtualenv test``
 
 
 ## Instalação do mongodb
