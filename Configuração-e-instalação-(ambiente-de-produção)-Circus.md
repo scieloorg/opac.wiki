@@ -23,7 +23,7 @@ yum install python-pip python-devel gcc gcc-c++ nginx git libxslt-devel libxml2-
 
 ## Instalação de: virtualenv e virtualenvwrapper:
 
-- pip install virtualenv virtualenvwrapper
+- executar: ``pip install virtualenv virtualenvwrapper``
 - criar um diretorio: ``mkdir -p /var/www/.virtualenvs``
 - adicionar estas linhas no final do ~/.bashrc
 ```
