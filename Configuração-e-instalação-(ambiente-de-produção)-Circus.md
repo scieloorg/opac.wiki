@@ -30,7 +30,7 @@ yum install python-pip python-devel gcc gcc-c++ nginx git libxslt-devel libxml2-
 export WORKON_HOME=/var/www/.virtualenvs
 . /usr/bin/virtualenvwrapper.sh
 ```
-- recarregar arquivo: source ~/.bashrc
+- recarregar arquivo: ``source ~/.bashrc``
 - criar e destruir um virtualenv: ``mkvirtualenv test``, ``deactivate`` e ``rmvirtualenv test``
 
 
