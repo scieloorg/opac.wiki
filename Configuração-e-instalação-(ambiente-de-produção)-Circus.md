@@ -219,7 +219,7 @@ server {
     error_log  /var/log/opac/error.log;
     
     location ^~ /static/ {
-        root /var/www/opac/app;
+        root /var/www/.virtualenvs/opac/src/opac/app;
     }
 
     location / {
@@ -231,7 +231,17 @@ server {
         }
 }
 ```
+- para aplicar a nova configuração, executar: ``nginx -s reload``
 
 #### IMPORTANTE:
 
-Caso não consiga acessar ao site, verifique as permissões no arquivo do socket: ``/var/run/opac.sock`` aonde o usuário: ``nginx``.
+Caso não consiga acessar ao site:
+- verifique/reinicie que o circus esta gerenciando o processo para servir a app: 
+```
+circusctl restart opac
+```
+- verifique as permissões no arquivo do socket: ``/var/run/opac.sock`` aonde o usuário: ``nginx``.
+- verifique que o usuário **nginx** seja o proprietário do diretorio da app: 
+```
+chown -R nginx:nginx /var/www/.virtualenvs/opac/src/opac/
+```
