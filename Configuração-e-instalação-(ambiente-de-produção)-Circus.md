@@ -164,10 +164,19 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 
 #### Criando arquivo:
 - criar o diretorio: ``mkdir -p /var/www/.virtualenvs/opac/var/app-instance``
-- copiar arquivo de configuração a partir do template: ``cp /var/www/.virtualenvs/opac/src/opac/instance/config.py.template /etc/scieloapps/opac_config.py``
+- copiar arquivo de configuração a partir do template: 
+```
+cp /var/www/.virtualenvs/opac/src/opac/instance/config.py.template /etc/scieloapps/opac_config.py
+```
 - editar as configurações (ver abaixo)
-- criar link simbólico: ``ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py``
-- Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquivos: ``chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/``
+- criar link simbólico: 
+```
+ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py
+```
+- Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquivos: 
+```
+chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/
+```
 
 #### Editando arquivo:
 
