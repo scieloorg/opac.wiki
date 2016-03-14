@@ -201,6 +201,11 @@ Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções:
 ```
 vi /etc/nginx/conf.d/opac.conf
 ```
+- criar/verificar as pastas para armazenamento dos logs, e a permissão para escrita do usuário **nginx**:
+```
+mkdir -p /var/log/opac
+chown nginx:nginx /var/log/opac
+```
 - conteúdo do arquivo:
 ```
 upstream opac {
@@ -208,8 +213,8 @@ upstream opac {
 }
 
 server {
-    listen 80;
-    server_name homolog.opac.scielo.org;    
+    listen 8000;
+    server_name SERVER_NAME;    
     access_log /var/log/opac/access.log;
     error_log  /var/log/opac/error.log;
     
