@@ -182,7 +182,7 @@ chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/
 
 Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções: 
 
-- setar o modo debug em falso: ``DEBUG=False``
+- setar/verificar o modo debug em falso: ``DEBUG=False``
 - Ajustar as credenciais de envio de email.
 - Ajustar as credenciais da conexão com mongodb e nome do banco (Ex.: db name = homolog_prod_opac)
 - Ajustar o caminho para criar o banco de dados SQLite (Ex.: /var/www/.virtualenvs/opac/src/opac/data)
@@ -192,12 +192,15 @@ Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções:
 #### Testando:
 
 - ativamos o ambiente: ``workon opac``
-- executamos o chaussette: ``chaussette manager:main --port 8000 --host 0.0.0.0``
-- acessar ao IP/host do servidor na porta indicada acima: ``http://192.168.x.y:8000/``
+- executamos o chaussette: ``chaussette manager:app --port 8000 --host 0.0.0.0``
+- acessar ao IP/host do servidor na porta indicada acima: ``http://SERVER_NAME_OR_IP:8000/``
 
 ## Configuração do Nginx
 
-- criamos o arquivo de configuração: ``vi /etc/nginx/conf.d/opac.conf``
+- criamos o arquivo de configuração: 
+```
+vi /etc/nginx/conf.d/opac.conf
+```
 - conteúdo do arquivo:
 ```
 upstream opac {
