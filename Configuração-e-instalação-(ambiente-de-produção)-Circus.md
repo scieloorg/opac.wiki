@@ -126,8 +126,8 @@ use_sockets = True
 numprocesses = 3
 virtualenv = /var/www/.virtualenvs/opac/
 copy_env = True
-uid = ngnix
-gid = ngnix
+uid = nginx
+gid = nginx
 
 stderr_stream.class = $(circus.env.STDERR_CLASS)
 stderr_stream.filename = $(circus.env.LOG_DIR)/opac.log
