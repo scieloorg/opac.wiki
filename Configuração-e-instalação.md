@@ -39,8 +39,9 @@ cp opac/opac/webapp/config/templates/development.template opac/opac/webapp/confi
 O banco MongoDB armazena uma coleção em particular (uma coleção se refere a um conjunto de periódicos), e esta coleção esta relaciona com periódicos, fascículos e artigos. A estrutura de cada um destes documentos é definida no projeto: [OPAC schema](https://github.com/scieloorg/opac_schema/).
 
 1. obter um dump do banco e conhecer o acrônimo da coleção que esta nesse dump.
-2. restaurar o dump e se for necessário ajustar a configuração do projeto ``MONGODB_SETTINGS`` @ ``opac/instance/config.py``.
-3. importar o banco: ``mongorestore --db <nome do banco> <caminho pro dump>`` <br />
+2. restaurar o dump e se for necessário ajustar o arquivo de configuração (``MONGODB_SETTINGS``)
+3. importar o banco: ``mongorestore --db <nome do banco> <caminho pro dump>``
+
 Mais informação na [documentação oficial](https://docs.mongodb.org/manual/tutorial/backup-and-restore-tools/).
 
 ### Banco de dados relacional (SQLite):
