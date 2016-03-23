@@ -22,17 +22,15 @@ cp opac/opac/webapp/config/templates/development.template opac/opac/webapp/confi
 **Todas as credencias e configuração que não podem ficar públicas DEVERÃO ficar neste arquivo**.
 
 5. editar o arquivo com as configurações locais:
-  1. colocar no modo DEBUG=True (somente para desenvolvimento).
+  1. verificar modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
   3. mudar a configuração de acesso ao MongoDB (``MONGODB_SETTINGS``)
-6. especificar no ambiente o arquivo de configuração de acordo com o modo no qual vai executar a aplicação:
-  - desenvolvimento: ``export OPAC_CONFIG="config.development"``
-  - produção: ``export OPAC_CONFIG="config.production"``<br />
-   Dica: essa especificação pode ser adicionada no final do arquivo bin/activate do Virtual Environment.<br />
+  4. alterar a configuração colocando o caminho absoluto do diretório para o arquivo .sqlite (``OPAC_DATABASE_DIR``)
+6. Definir a variável de ambiente: ``export OPAC_CONFIG="<caminho absoluto do arquivo gerado no item 4>/development.py"``
 7. configurar e importar banco de dados documental ([ver abaixo](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o#banco-de-dados-documental-mongodb)).
 8. configurar banco de dados relacional ([ver abaixo](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o#banco-de-dados-relacional-sqlite)).
 9. criar super usuário para acessar o admin ([ver abaixo](https://github.com/scieloorg/opac/wiki/Configura%C3%A7%C3%A3o-e-instala%C3%A7%C3%A3o#criar-usu%C3%A1rio-via-shell)).
-10. iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000`` e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
+10. no diretório ``opac`` iniciar o servidor: ``python manager.py runserver -h 0.0.0.0 -p 5000`` e acessar em  [http://localhost:5000](http://localhost:5000) ou no modo [/admin](http://localhost:5000/admin) com as credenciais do usuário criado no passo anterior.
 
 ## Configuração:
 
