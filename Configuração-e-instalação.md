@@ -14,9 +14,12 @@
 2. criar virtualenv: ``mkvirtualenv opac``.
 3. instalar dependências: ``cd opac`` e ``pip install -r requirements.txt`` e ``pip install -r requirements.dev.txt`` e ``pip install -r requirements.production.txt``.
    - caso de não consiga instalar o pacote ``opac_schema`` ver as [instruções no README.rst do projeto](https://github.com/scieloorg/opac_schema/blob/master/README.rst#instalation)   
-4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado):<br />
-``cp instance/config.py.template instance/config.py``<br />
-**Todas as credencias e configuração que não podem ficar públicas DEVERÃO ficar neste arquivo**.<br />
+4. criar arquivo de configurações locais (o novo arquivo não deve ser versionado):
+
+``cp opac/opac/webapp/config/templates/development.template opac/opac/webapp/config/development.py``
+
+**Todas as credencias e configuração que não podem ficar públicas DEVERÃO ficar neste arquivo**.
+
 5. editar o arquivo com as configurações locais:
   1. colocar no modo DEBUG=True (somente para desenvolvimento).
   2. mudar o ``SECRET_KEY`` por exemplo com [estas instruções](https://gist.github.com/geoffalday/2021517)
