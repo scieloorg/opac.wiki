@@ -70,17 +70,17 @@ Nos proximos pasos para ativar ou desativar o ambiente, utilize:
 
 ## Definimos a configuração:
 
-- copiamos o template de configuração: ``cp instance/config.py.template instance/config.py``
-- editamos a configuração: ``vi instance/config.py`` com os dados necessários
+- copiamos o template de configuração: ``cp ~/opac_site/opac/opac/webapp/config/default.py ~/opac_site/opac/opac/webapp/config/local_settings.py``
+- editamos a configuração: ``vi ~/opac_site/opac/opac/webapp/config/local_settings.py`` com os dados necessários
 - **[IMPORTANTE]** redefinir o valor do SECRET_KEY (instruções https://gist.github.com/jfunez/873c78890d55354739c8)
-- executamos: ``export OPAC_CONFIG='config.production'``
+- executamos: ``export OPAC_CONFIG='~/opac_site/opac/opac/webapp/config/local_settings.py'``
 
 
 ## Testamos que Gunicorn esta funcionando:
 
 - nos movemos aos diretorio aonde esta o manager.py: ``cd ~/opac_site/opac``
 - ativamos o ambiente: ``workon opac_env``
-- executamos: ``gunicorn --bind 0.0.0.0:8000 manager:app``
+- executamos: ``gunicorn --bind 0.0.0.0:8000 opac.manager:app``
 - acessando pelo browser o endereço IP do servidor, e a PORTA 8000, deve responder o site: ``http://ip-servidor:8000/``
 - se o site não responde, verificar as regras do IP tables e acesso à porta definida acima.
 - paramos a execução do gunicorn: CTRL+C
@@ -101,7 +101,7 @@ User=developer
 Group=nginx
 WorkingDirectory=/home/developer/opac_site/opac/
 Environment="PATH=/home/developer/.virtualenvs/opac_env/bin"
-ExecStart=/home/developer/.virtualenvs/opac_env/bin/gunicorn --workers 3 --bind unix:opac.sock -m 007 manager:app
+ExecStart=/home/developer/.virtualenvs/opac_env/bin/gunicorn --workers 3 --bind unix:opac.sock -m 007 opac.manager:app
 
 [Install]
 WantedBy=multi-user.target
@@ -112,7 +112,7 @@ WantedBy=multi-user.target
 
 ## Configuração do Nginx
 
-- editamos o arquivo de configuração: ``sudo vi /etc/nginx/nginx.conf``
+- editamos o arquivo de configuração: ``sudo vi /etc/nginx/conf.d/opac.conf``
 - definimos um novo block ``server {}``
 - conteúdo do server:
 
@@ -136,4 +136,3 @@ server {
 - verificamos a configuração do nginx: ``sudo nginx -t``, se houver erros devem ser solucionados.
 - iniciamos o serviço: ``sudo systemctl start nginx``
 - habilitamos o serviço: ``sudo systemctl enable nginx``
-
