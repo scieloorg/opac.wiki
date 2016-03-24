@@ -215,7 +215,7 @@ server {
     error_log  /var/log/opac/error.log;
     
     location ^~ /static/ {
-        root /var/www/.virtualenvs/opac/src/opac/app;
+        root /var/www/.virtualenvs/opac/src/opac/opac/webapp;
     }
 
     location / {
