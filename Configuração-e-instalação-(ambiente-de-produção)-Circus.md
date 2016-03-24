@@ -121,7 +121,7 @@ Adicionar o conteúdo:
 [watcher:opac]
 name = opac
 cmd = chaussette
-args = --fd $(circus.sockets.opacwebapp) --backend gevent manager.app
+args = --fd $(circus.sockets.opacwebapp) --backend gevent opac.manager.app
 use_sockets = True
 numprocesses = 3
 virtualenv = /var/www/.virtualenvs/opac/
@@ -142,7 +142,7 @@ family = AF_UNIX
 umask = 000
 
 [env:opacwebapp]
-OPAC_CONFIG = config.production
+OPAC_CONFIG = /etc/scieloapps/opac_config.py
 ```
 
 ## Criamos o virtualenv para o projeto
@@ -163,16 +163,12 @@ Nos próximos pasos para ativar ou desativar o ambiente, utilize:
 ### Configuração da aplicação:
 
 #### Criando arquivo:
-- criar o diretorio: ``mkdir -p /var/www/.virtualenvs/opac/var/app-instance``
 - copiar arquivo de configuração a partir do template: 
 ```
-cp /var/www/.virtualenvs/opac/src/opac/instance/config.py.template /etc/scieloapps/opac_config.py
+cp /var/www/.virtualenvs/opac/src/opac/opac/webapp/config/default.py  /etc/scieloapps/opac_config.py
 ```
 - editar as configurações (ver abaixo)
-- criar link simbólico: 
-```
-ln -s /etc/scieloapps/opac_config.py /var/www/.virtualenvs/opac/var/app-instance/config.py
-```
+
 - Modificar as permissões para que o usuário nginx consiga acessar os estáticos e outro arquivos: 
 ```
 chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/
@@ -180,7 +176,7 @@ chown nginx:nginx -R /var/www/.virtualenvs/opac/src/opac/
 
 #### Editando arquivo:
 
-Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções: 
+Editar o arquivo ``/etc/scieloapps/opac_config.py``, configurar as seções: 
 
 - setar/verificar o modo debug em falso: ``DEBUG=False``
 - Ajustar as credenciais de envio de email.
@@ -192,7 +188,7 @@ Editar o arquivo ``/etc/scieloapp/opac_config.py``, configurar as seções:
 #### Testando:
 
 - ativamos o ambiente: ``workon opac``
-- executamos o chaussette: ``chaussette manager:app --port 8000 --host 0.0.0.0``
+- executamos o chaussette: ``chaussette opac.manager:app --port 8000 --host 0.0.0.0``
 - acessar ao IP/host do servidor na porta indicada acima: ``http://SERVER_NAME_OR_IP:8000/``
 
 ## Configuração do Nginx
