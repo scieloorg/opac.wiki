@@ -63,3 +63,6 @@ Para saber mais sobre configuração, visite:
 - Google Analytics:
   - ``GA_TRACKING_CODE``: código de google analytics (acesse https://goo.gl/HE77SO para resgatar seu código) (**default**: None)
 
+- Armazenamento de arquivos subidos pelos usuários (pelo admin):
+  - ``OPAC_MEDIA_ROOT``: caminho absoluto da pasta que vai armazenar os arquivos (OPAC_MEDIA_ROOT/files/) e as imagens (OPAC_MEDIA_ROOT/images/). (default: ``<pasta do projeto>/webapp/media/``)
+  - ``OPAC_MEDIA_URL``: prefixo da url que vai atender para servir os arquivos e imagens subidos pelos usuários. (default: ``/media``)
