@@ -66,3 +66,10 @@ Para saber mais sobre configuração, visite:
 - Armazenamento de arquivos subidos pelos usuários (pelo admin):
   - ``OPAC_MEDIA_ROOT``: caminho absoluto da pasta que vai armazenar os arquivos (OPAC_MEDIA_ROOT/files/) e as imagens (OPAC_MEDIA_ROOT/images/). (default: ``<pasta do projeto>/webapp/media/``)
   - ``OPAC_MEDIA_URL``: prefixo da url que vai atender para servir os arquivos e imagens subidos pelos usuários. (default: ``/media``)
+
+- Twitter:
+  - ``OPAC_TWITTER_CONSUMER_KEY``:    Twitter comuser key (default: 'consum3r-k3y')
+  - ``OPAC_TWITTER_CONSUMER_SECRET``: Twitter comuser secret (default: 'consum3r-secr3t')
+  - ``OPAC_TWITTER_ACCESS_TOKEN``:    Twitter access token (default: 'acc3ss-tok3n-secr3t')
+  - ``OPAC_TWITTER_ACCESS_TOKEN_SECRET``: Twitter access token (default: 'acc3ss-tok3n-secr3t')
+  - ``OPAC_TWITTER_SCREEN_NAME``: Twitter screen name (default: 'RedeSciELO')
